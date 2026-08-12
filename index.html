@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON VOID // Cyberpunk 3D Experience</title>
+  <meta name="description" content="Futuristic cyberpunk 3D web experience built with Three.js" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="glitch-text" data-text="NEON VOID">NEON VOID</div>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+      <p class="loader-status">INITIALIZING SYSTEM...</p>
+    </div>
+  </div>
+
+  <!-- HUD Overlay -->
+  <div id="hud">
+    <header class="hud-header">
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">NEON VOID</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <nav class="hud-nav">
+        <button class="nav-btn active" data-section="home">HOME</button>
+        <button class="nav-btn" data-section="about">ABOUT</button>
+        <button class="nav-btn" data-section="features">FEATURES</button>
+        <button class="nav-btn" data-section="contact">CONTACT</button>
+      </nav>
+      <div class="hud-status">
+        <span class="status-dot"></span>
+        <span class="status-text">ONLINE</span>
+      </div>
+    </header>
+
+    <div class="hud-center" id="hud-content">
+      <div class="hero-panel" id="panel-home">
+        <h1 class="glitch-title" data-text="ENTER THE VOID">ENTER THE VOID</h1>
+        <p class="hero-sub">A cyberpunk 3D experience — explore the neon cityscape</p>
+        <div class="hero-cta">
+          <button class="cyber-btn primary" id="btn-explore">
+            <span>EXPLORE</span>
+            <span class="btn-glitch"></span>
+          </button>
+          <button class="cyber-btn secondary" id="btn-info">
+            <span>SYSTEM INFO</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="info-panel hidden" id="panel-about">
+        <h2>// ABOUT</h2>
+        <p>NEON VOID is a pure frontend cyberpunk demo built with Three.js. No frameworks, no build tools — just HTML, CSS, and JavaScript. Designed to be dropped straight into any static host or GitHub Pages.</p>
+        <ul class="cyber-list">
+          <li>Real-time 3D neon city</li>
+          <li>Particle systems & bloom</li>
+          <li>Interactive camera controls</li>
+          <li>HUD-style UI overlay</li>
+        </ul>
+      </div>
+
+      <div class="info-panel hidden" id="panel-features">
+        <h2>// FEATURES</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-icon">01</span>
+            <h3>Neon Architecture</h3>
+            <p>Procedural buildings with glowing edges and windows.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">02</span>
+            <h3>Atmospheric Fog</h3>
+            <p>Depth-based fog and rain particles for immersion.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">03</span>
+            <h3>Orbit Controls</h3>
+            <p>Drag to rotate, scroll to zoom, right-click to pan.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">04</span>
+            <h3>Responsive HUD</h3>
+            <p>Cyberpunk interface that adapts to any screen size.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-panel hidden" id="panel-contact">
+        <h2>// CONTACT</h2>
+        <p>This is a demo project. Fork it, modify it, make it yours.</p>
+        <div class="contact-links">
+          <a href="https://github.com" target="_blank" rel="noopener" class="cyber-link">GitHub</a>
+          <a href="#" class="cyber-link">Documentation</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="hud-footer">
+      <div class="coords">
+        <span>X: <span id="coord-x">0.00</span></span>
+        <span>Y: <span id="coord-y">0.00</span></span>
+        <span>Z: <span id="coord-z">0.00</span></span>
+      </div>
+      <div class="fps">
+        FPS: <span id="fps-counter">60</span>
+      </div>
+      <div class="hint">
+        DRAG TO ROTATE · SCROLL TO ZOOM · RIGHT-CLICK TO PAN
+      </div>
+    </footer>
+  </div>
+
+  <!-- Three.js Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Scripts -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
